@@ -7,6 +7,8 @@ BUN ?= bun
 ZIG ?= zig
 # The ztree checkout. go.mod points its replace directive here (ADR-0013).
 ZTREE_DIR ?= ../ztree
+# The ztree commit that the release task builds (ADR-0019).
+ZTREE_REF ?= HEAD
 GOLANGCI_LINT ?= $(shell $(GO) env GOPATH)/bin/golangci-lint
 GOFMT ?= $(shell $(GO) env GOROOT)/bin/gofmt
 GO_DIRS := cmd internal rules
@@ -28,7 +30,7 @@ BUILD_DATE ?= $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
 WHAC ?= whac
 LDFLAGS := -X $(VERSION_PKG).Version=$(VERSION) -X $(VERSION_PKG).Commit=$(COMMIT) -X $(VERSION_PKG).BuildDate=$(BUILD_DATE)
 
-.PHONY: all ztree build install test lint fmt docs-style docs-lexiscope docs-dev docs-dev-up docs-dev-down docs-build wiki selfscan sarif parity check leaks
+.PHONY: all ztree build install release test lint fmt docs-style docs-lexiscope docs-dev docs-dev-up docs-dev-down docs-build wiki selfscan sarif parity check leaks
 
 all: check
 
@@ -44,6 +46,10 @@ build: ztree
 install: build
 	install -d $(PREFIX)/bin
 	install -m 0755 bin/semscope $(PREFIX)/bin/semscope
+
+## release: build the static Linux release binaries and their SHA-256 sums into dist/ (set VERSION=vX.Y.Z)
+release:
+	VERSION='$(VERSION)' LDFLAGS='$(LDFLAGS)' ZTREE_DIR='$(ZTREE_DIR)' ZTREE_REF='$(ZTREE_REF)' GO='$(GO)' ZIG='$(ZIG)' sh scripts/release.sh semscope
 
 ## test: run the unit tests with the race detector
 test: ztree

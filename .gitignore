@@ -1,5 +1,9 @@
 # Build output
 /bin/
+# Release binaries of the release task
+/dist/
+# The work directory of the release task
+/.release/
 # SARIF reports from local scans
 *.sarif
 # Python byte code from the scripts
