@@ -38,6 +38,10 @@ func (w *walker) visitC(n *ts.Node, kind string) (bool, error) {
 		}
 	case "declaration":
 		return true, w.cGlobal(n)
+	case "field_declaration":
+		if w.lang == CPP {
+			return true, w.cppStaticMember(n)
+		}
 	case "preproc_function_def":
 		return true, w.cMacro(n)
 	case "preproc_call":
@@ -91,14 +95,8 @@ func (w *walker) cConstantTrue(cond *ts.Node) bool {
 func (w *walker) cGlobal(n *ts.Node) error {
 	assert.That(n.Kind() == "declaration", "n is a declaration")
 	assert.That(w.lang == C || w.lang == CPP, "the file is C or C++")
-	if !w.cFileScope(n) {
+	if !w.cFileScope(n) || w.cConstant(n) {
 		return nil
-	}
-	for i := uint(0); i < n.NamedChildCount(); i++ {
-		c := n.NamedChild(i)
-		if c.Kind() == "type_qualifier" && w.text(c) == "const" {
-			return nil
-		}
 	}
 	d := n.ChildByFieldName("declarator")
 	for steps := 0; d != nil && steps < w.limits.MaxDepth; steps++ {
@@ -110,6 +108,54 @@ func (w *walker) cGlobal(n *ts.Node) error {
 			return w.addSite(n, SiteGlobal, "file-scope variable", 0)
 		case "identifier":
 			return w.addSite(n, SiteGlobal, "file-scope variable `"+w.text(d)+"`", 0)
+		}
+		d = d.ChildByFieldName("declarator")
+	}
+	return nil
+}
+
+// cConstant reports whether declaration n has the qualifier const or, in
+// C++, constexpr.
+func (w *walker) cConstant(n *ts.Node) bool {
+	assert.That(n.Kind() == "declaration" || n.Kind() == "field_declaration", "n is a declaration")
+	assert.That(w.lang == C || w.lang == CPP, "the file is C or C++")
+	for i := uint(0); i < n.NamedChildCount(); i++ {
+		c := n.NamedChild(i)
+		if c.Kind() != "type_qualifier" {
+			continue
+		}
+		if t := w.text(c); t == "const" || t == "constexpr" {
+			return true
+		}
+	}
+	return false
+}
+
+// cppStaticMember records a static data member of a C++ class, struct or
+// union that is not const and not constexpr. A static member function is not
+// data, so it gives no site.
+func (w *walker) cppStaticMember(n *ts.Node) error {
+	assert.That(n.Kind() == "field_declaration", "n is a field declaration")
+	assert.That(w.lang == CPP, "the file is C++")
+	static := false
+	for i := uint(0); i < n.NamedChildCount(); i++ {
+		if c := n.NamedChild(i); c.Kind() == "storage_class_specifier" && w.text(c) == "static" {
+			static = true
+		}
+	}
+	if !static || w.cConstant(n) {
+		return nil
+	}
+	d := n.ChildByFieldName("declarator")
+	for steps := 0; d != nil && steps < w.limits.MaxDepth; steps++ {
+		switch d.Kind() {
+		case "function_declarator":
+			if inner := d.ChildByFieldName("declarator"); inner == nil || inner.Kind() != "parenthesized_declarator" {
+				return nil
+			}
+			return w.addSite(n, SiteGlobal, "mutable `static` data member", 0)
+		case "field_identifier":
+			return w.addSite(n, SiteGlobal, "mutable `static` data member `"+w.text(d)+"`", 0)
 		}
 		d = d.ChildByFieldName("declarator")
 	}

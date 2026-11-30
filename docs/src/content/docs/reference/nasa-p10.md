@@ -87,6 +87,7 @@ No mutable global state, for example a mutable package variable in Go or a `stat
 In Go, semscope reports each name of each `var` declaration at package level, also in a grouped `var ( ... )` block.
 In C and C++, a namespace, an `extern "C"` block and an `#if` or `#ifdef` block do not make a scope.
 semscope reports a variable in these blocks as a file-scope variable.
+In C++, a `static` data member of a class, struct or union is global state too. semscope reports it if it is not `const` or `constexpr`.
 
 ## NASA-P10-07: Check return values
 
