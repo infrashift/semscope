@@ -20,4 +20,5 @@
 * [ADR-0014: The Zig grammar lives in ztree only](adr-0014-the-zig-grammar-lives-in-ztree-only--01a1f4d211fc.md) - semscope removes its copy of the patched Zig grammar, because the parser takes all grammars from ztree since ADR-0013.
 * [ADR-0015: lexis checks the documentation with a repository vocabulary](adr-0015-lexis-checks-the-documentation-with-a-repository-vocabulary--01a1f5263500.md) - The docs-lexis gate scans the Markdown documentation with lexis and vocabulary.cue, fails on each finding and runs only when lexis is on the PATH.
 * [ADR-0016: Tree-sitter parses seven languages](adr-0016-tree-sitter-parses-seven-languages--01a1fecc5cce.md) - internal/parser reads Go, C, C++, Zig, Python, Rust and C# through the ztree runtime, with one adapter for each language; nasa-p10 applies to C# except NASA-P10-03.
+* [ADR-0017: whac scans the work tree and the git history for secret leaks](adr-0017-whac-scans-the-work-tree-and-the-git-history-for-secret-leaks--01a22e25d55f.md) - zmake leaks runs whac on the work tree and on each commit, and .whac/allowlist.cue holds one reviewed fingerprint for each false positive.
 
