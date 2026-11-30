@@ -25,7 +25,7 @@ description: The phases of the semscope implementation plan and their state.
 
 ## Releases
 
-semscope has no binary release. Build it from source. The [build steps](../../getting-started/) tell how.
+The [releases page](https://github.com/infrashift/semscope/releases) has static Linux binaries for x86-64 and ARM64. The latest release is v0.2.0. For other platforms, build semscope from source. The [start page](../../getting-started/) tells how to install a release or build from source.
 
 ## Known limits
 
