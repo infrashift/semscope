@@ -1,17 +1,46 @@
 ---
 title: Getting Started
-description: Build semscope from source, install the binary and run the first scan.
+description: Install a semscope release, or build semscope from source, and run the first scan.
 ---
 
-semscope has no binary release. Build it from source on Linux.
+This page tells how to install a release of semscope, or how to build it from source. It then shows the first scan.
+
+## Install a release
+
+The [v0.2.0 release](https://github.com/infrashift/semscope/releases/tag/v0.2.0) has static Linux binaries:
+
+| File | Platform |
+|---|---|
+| `semscope-linux-amd64` | Linux on x86-64 |
+| `semscope-linux-arm64` | Linux on ARM64 |
+| `semscope-SHA256SUMS` | The SHA-256 sums of the binaries |
+
+The release has no test of the arm64 binary on an arm64 host. Build semscope from source for other platforms.
+
+1. Download the binary for the platform and `semscope-SHA256SUMS`.
+2. Run `sha256sum -c --ignore-missing semscope-SHA256SUMS` to check the download.
+3. Copy the binary into a directory on the `PATH` with the name `semscope`.
+4. Run `semscope --version`.
+
+These commands install the amd64 binary into `~/.local/bin`:
+
+```sh
+curl -LO https://github.com/infrashift/semscope/releases/download/v0.2.0/semscope-linux-amd64
+curl -LO https://github.com/infrashift/semscope/releases/download/v0.2.0/semscope-SHA256SUMS
+sha256sum -c --ignore-missing semscope-SHA256SUMS
+install -m 755 semscope-linux-amd64 ~/.local/bin/semscope
+semscope --version
+```
 
 ## Prerequisites
+
+A build from source needs these tools. A release binary needs none of them.
 
 - Go 1.26 or later.
 - A C compiler and Zig 0.17.1. cgo links `libztree.a` of ztree, the Tree-sitter runtime of semscope.
 - zmake or GNU Make to run the build tasks. The commands below use zmake.
 
-## Build and install
+## Build from source
 
 1. Clone the repository: `git clone https://github.com/infrashift/semscope`.
 2. Clone ztree into the same parent directory: `git clone https://github.com/infrashift/ztree`.
