@@ -6,6 +6,7 @@
 sample_a.c:3:1: error: NASA-P10-08: directive `token_paste`
 sample_a.c:4:1: error: NASA-P10-08: directive `variadic_macro`
 sample_a.c:5:1: error: NASA-P10-08: directive `undef`
+sample_a.c:8:1: error: NASA-P10-06: file-scope variable `z`
 sample_a.c:11:1: error: NASA-P10-06: file-scope variable `counter`
 sample_a.c:13:1: error: NASA-P10-06: file-scope variable
 sample_a.c:13:5: error: NASA-P10-09: function pointer
@@ -18,6 +19,8 @@ sample_a.c:22:5: error: NASA-P10-07: unused result of `malloc`
 sample_a.c:24:10: error: NASA-P10-09: 2 levels of pointer indirection (max 1)
 sample_a.c:25:5: error: NASA-P10-10: construct `gets`
 sample_a.c:25:16: error: NASA-P10-10: construct `// NOLINT`
+sample_a.c:29:1: error: NASA-P10-06: file-scope variable `in_ifdef`
+sample_a.c:31:1: error: NASA-P10-06: file-scope variable `in_else`
 sample_a.cs:5:5: error: NASA-P10-06: mutable `static` field
 sample_a.cs:8:5: error: NASA-P10-01: recursion: Walker.Walk -> Walker.Walk
 sample_a.cs:8:21: error: NASA-P10-09: function pointer type
@@ -42,6 +45,11 @@ sample_a.go:22:9: error: NASA-P10-09: 2 levels of pointer indirection (max 1)
 sample_a.go:26:16: error: NASA-P10-09: function type
 sample_a.go:26:27: error: NASA-P10-09: function type
 sample_a.go:28:1: error: NASA-P10-10: construct `// nolint`
+sample_a.go:31:5: error: NASA-P10-06: package variable `a`
+sample_a.go:31:5: error: NASA-P10-06: package variable `b`
+sample_a.go:34:2: error: NASA-P10-06: package variable `grouped`
+sample_a.go:35:2: error: NASA-P10-06: package variable `left`
+sample_a.go:35:2: error: NASA-P10-06: package variable `right`
 sample_a.py:1:8: error: NASA-P10-10: construct `ctypes`
 sample_a.py:3:1: error: NASA-P10-01: recursion: walk -> walk
 sample_a.py:4:5: error: NASA-P10-06: `global` statement
@@ -73,7 +81,11 @@ sample_a.zig:19:15: error: NASA-P10-08: directive `@cImport`
 sample_a.zig:20:15: error: NASA-P10-10: construct `@ptrFromInt`
 sample_b.cpp:1:19: error: NASA-P10-01: recursion: m -> m
 sample_b.cpp:2:23: warning: NASA-P10-03: allocation `new` in function `n`
+sample_b.cpp:3:16: error: NASA-P10-06: file-scope variable `in_ns`
+sample_b.cpp:4:13: error: NASA-P10-06: file-scope variable `in_anon`
+sample_b.cpp:5:37: error: NASA-P10-06: file-scope variable `nested`
+sample_b.cpp:6:14: error: NASA-P10-06: file-scope variable `in_extern_c`
 sample_b.zig:6:5: error: NASA-P10-01: recursion: S.m -> S.m
 sample_b.zig:9:9: error: NASA-P10-07: discarded call result `_ = f(...)`
 sample_b.zig:18:5: error: NASA-P10-06: container-level `var hits`
-78 finding(s) in 8 file(s)
+90 finding(s) in 8 file(s)

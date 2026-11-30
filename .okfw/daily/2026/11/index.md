@@ -8,4 +8,5 @@
 * [2026-11-18 Wednesday](2026-11-18-wednesday--01a1ed3ddbbd.md)
 * [2026-11-19 Thursday](2026-11-19-thursday--01a1f11a6000.md)
 * [2026-11-21 Saturday](2026-11-21-saturday--01a1fecf7996.md)
+* [2026-11-30 Monday](2026-11-30-monday--01a22ea226d0.md)
 

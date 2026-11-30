@@ -84,6 +84,9 @@ In the `per_function` mode, semscope reports each function with too few assertio
 ## NASA-P10-06: Smallest scope
 
 No mutable global state, for example a mutable package variable in Go or a `static` field in C# that is not `readonly` or `const`.
+In Go, semscope reports each name of each `var` declaration at package level, also in a grouped `var ( ... )` block.
+In C and C++, a namespace, an `extern "C"` block and an `#if` or `#ifdef` block do not make a scope.
+semscope reports a variable in these blocks as a file-scope variable.
 
 ## NASA-P10-07: Check return values
 

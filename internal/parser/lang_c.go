@@ -91,7 +91,7 @@ func (w *walker) cConstantTrue(cond *ts.Node) bool {
 func (w *walker) cGlobal(n *ts.Node) error {
 	assert.That(n.Kind() == "declaration", "n is a declaration")
 	assert.That(w.lang == C || w.lang == CPP, "the file is C or C++")
-	if p := n.Parent(); p == nil || p.Kind() != "translation_unit" {
+	if !w.cFileScope(n) {
 		return nil
 	}
 	for i := uint(0); i < n.NamedChildCount(); i++ {
@@ -114,6 +114,27 @@ func (w *walker) cGlobal(n *ts.Node) error {
 		d = d.ChildByFieldName("declarator")
 	}
 	return nil
+}
+
+// cFileScope reports whether declaration n is at file scope. A conditional
+// preprocessor block, a namespace and a linkage specification (`extern "C"`)
+// do not make a scope. So a declaration in them is at file scope too.
+func (w *walker) cFileScope(n *ts.Node) bool {
+	assert.That(n.Kind() == "declaration", "n is a declaration")
+	assert.That(w.limits.MaxDepth > 0, "the depth limit is positive")
+	p := n.Parent()
+	for steps := 0; p != nil && steps < w.limits.MaxDepth; steps++ {
+		switch p.Kind() {
+		case "translation_unit":
+			return true
+		case "preproc_if", "preproc_ifdef", "preproc_else", "preproc_elif", "preproc_elifdef",
+			"linkage_specification", "declaration_list", "namespace_definition":
+			p = p.Parent()
+		default:
+			return false
+		}
+	}
+	return false
 }
 
 // cMacro records the token pasting, stringizing and variadic forms of a function-like macro.

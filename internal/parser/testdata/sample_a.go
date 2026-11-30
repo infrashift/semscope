@@ -27,3 +27,10 @@ func helper(fn func(int)) func() { return nil }
 
 // nolint
 func x() {}
+
+var a, b int
+
+var (
+	grouped     int
+	left, right = 1, 2
+)
