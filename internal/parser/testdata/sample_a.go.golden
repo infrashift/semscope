@@ -1,4 +1,4 @@
-package="a" imports=map[] exempt=false lines=29
+package="a" imports=map[] exempt=false lines=36
 fn walk key=T.walk recv=t lines=11-24 exempt=false
 fn helper key=helper recv= lines=26-26 exempt=false
 fn x key=x recv= lines=29-29 exempt=false
@@ -19,3 +19,8 @@ site kind=1 "`goto` statement" depth=0 fn=0 line=19
 site kind=7 "" depth=2 fn=0 line=22
 site kind=8 "function type" depth=0 fn=1 line=26
 site kind=8 "function type" depth=0 fn=1 line=26
+site kind=4 "package variable `a`" depth=0 fn=-1 line=31
+site kind=4 "package variable `b`" depth=0 fn=-1 line=31
+site kind=4 "package variable `grouped`" depth=0 fn=-1 line=34
+site kind=4 "package variable `left`" depth=0 fn=-1 line=35
+site kind=4 "package variable `right`" depth=0 fn=-1 line=35

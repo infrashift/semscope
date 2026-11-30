@@ -1,6 +1,10 @@
-package="" imports=map[] exempt=false lines=2
+package="" imports=map[] exempt=false lines=6
 fn m key=m recv= lines=1-1 exempt=false
 fn n key=n recv= lines=2-2 exempt=false
 call fn=0 "m" name="m" qual="" unused=false line=1
 call fn=1 "new" name="new" qual="" unused=false line=2
 site kind=7 "" depth=1 fn=1 line=2
+site kind=4 "file-scope variable `in_ns`" depth=0 fn=-1 line=3
+site kind=4 "file-scope variable `in_anon`" depth=0 fn=-1 line=4
+site kind=4 "file-scope variable `nested`" depth=0 fn=-1 line=5
+site kind=4 "file-scope variable `in_extern_c`" depth=0 fn=-1 line=6

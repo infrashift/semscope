@@ -25,3 +25,15 @@ end:
     gets(buf); // NOLINT
     return f(n - 1);
 }
+#ifdef FEATURE
+int in_ifdef;
+#else
+int in_else;
+#endif
+void h(void) {
+    assert(1);
+#ifdef FEATURE
+    static int local_static;
+#endif
+    assert(2);
+}

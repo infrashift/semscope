@@ -143,7 +143,9 @@ func (w *walker) goDiscard(n *ts.Node) error {
 	return w.addSite(n, SiteDiscard, detail, 0)
 }
 
-// goGlobal records each name of a package-level var declaration.
+// goGlobal records each name of a package-level var declaration. The
+// declaration holds its specs directly (`var x int`) or in a var_spec_list
+// (`var ( ... )`).
 func (w *walker) goGlobal(n *ts.Node) error {
 	assert.That(n.Kind() == "var_declaration", "n is a var declaration")
 	assert.That(w.lang == Go, "the file is Go")
@@ -151,14 +153,39 @@ func (w *walker) goGlobal(n *ts.Node) error {
 		return nil
 	}
 	for i := uint(0); i < n.NamedChildCount(); i++ {
-		spec := n.NamedChild(i)
-		if spec.Kind() != "var_spec" {
-			continue
-		}
-		if name := spec.ChildByFieldName("name"); name != nil {
-			if err := w.addSite(spec, SiteGlobal, "package variable `"+w.text(name)+"`", 0); err != nil {
+		c := n.NamedChild(i)
+		if c.Kind() == "var_spec" {
+			if err := w.goGlobalSpec(c); err != nil {
 				return err
 			}
+			continue
+		}
+		if c.Kind() != "var_spec_list" {
+			continue
+		}
+		for j := uint(0); j < c.NamedChildCount(); j++ {
+			if spec := c.NamedChild(j); spec.Kind() == "var_spec" {
+				if err := w.goGlobalSpec(spec); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+// goGlobalSpec records each name of a package-level var spec. The names are
+// the leading identifiers: a type is a type node and a value is an expression_list.
+func (w *walker) goGlobalSpec(spec *ts.Node) error {
+	assert.That(spec.Kind() == "var_spec", "spec is a var spec")
+	assert.That(w.lang == Go, "the file is Go")
+	for i := uint(0); i < spec.NamedChildCount(); i++ {
+		name := spec.NamedChild(i)
+		if name.Kind() != "identifier" {
+			break
+		}
+		if err := w.addSite(spec, SiteGlobal, "package variable `"+w.text(name)+"`", 0); err != nil {
+			return err
 		}
 	}
 	return nil

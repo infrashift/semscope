@@ -13,9 +13,9 @@ import (
 // The build task sets these values with -ldflags "-X <pkg>.Version=...".
 // The linker sets only package-level string variables, so they are not constants.
 var (
-	Version   = "" //nolint:gochecknoglobals // set by the linker through -ldflags -X
-	Commit    = "" //nolint:gochecknoglobals // set by the linker through -ldflags -X
-	BuildDate = "" //nolint:gochecknoglobals // set by the linker through -ldflags -X
+	Version   = "" //nolint:gochecknoglobals // semscope: allow(NASA-P10-06) set by the linker through -ldflags -X
+	Commit    = "" //nolint:gochecknoglobals // semscope: allow(NASA-P10-06) set by the linker through -ldflags -X
+	BuildDate = "" //nolint:gochecknoglobals // semscope: allow(NASA-P10-06) set by the linker through -ldflags -X
 )
 
 // The SARIF versions that semscope writes. SARIF 2.2 is an OASIS draft.
