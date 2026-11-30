@@ -85,7 +85,11 @@ sample_b.cpp:3:16: error: NASA-P10-06: file-scope variable `in_ns`
 sample_b.cpp:4:13: error: NASA-P10-06: file-scope variable `in_anon`
 sample_b.cpp:5:37: error: NASA-P10-06: file-scope variable `nested`
 sample_b.cpp:6:14: error: NASA-P10-06: file-scope variable `in_extern_c`
+sample_b.cpp:7:17: error: NASA-P10-06: mutable `static` data member `hits`
+sample_b.cpp:8:16: error: NASA-P10-06: mutable `static` data member
+sample_b.cpp:8:27: error: NASA-P10-09: function pointer
+sample_b.cpp:8:41: error: NASA-P10-06: mutable `static` data member `rows`
 sample_b.zig:6:5: error: NASA-P10-01: recursion: S.m -> S.m
 sample_b.zig:9:9: error: NASA-P10-07: discarded call result `_ = f(...)`
 sample_b.zig:18:5: error: NASA-P10-06: container-level `var hits`
-90 finding(s) in 8 file(s)
+94 finding(s) in 8 file(s)
