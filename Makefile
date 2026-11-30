@@ -25,9 +25,10 @@ VERSION_PKG := github.com/infrashift/semscope/internal/version
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 COMMIT ?= $(shell git rev-parse HEAD 2>/dev/null || echo unknown)
 BUILD_DATE ?= $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
+WHAC ?= whac
 LDFLAGS := -X $(VERSION_PKG).Version=$(VERSION) -X $(VERSION_PKG).Commit=$(COMMIT) -X $(VERSION_PKG).BuildDate=$(BUILD_DATE)
 
-.PHONY: all ztree build install test lint fmt docs-style docs-lexiscope docs-dev docs-dev-up docs-dev-down docs-build wiki selfscan sarif parity check
+.PHONY: all ztree build install test lint fmt docs-style docs-lexiscope docs-dev docs-dev-up docs-dev-down docs-build wiki selfscan sarif parity check leaks
 
 all: check
 
@@ -105,4 +106,9 @@ parity: ztree
 	SEMSCOPE_PARITY_CORPUS="$(PARITY_CORPUS)" SEMSCOPE_PARITY_GO_CORPUS="$(PARITY_GO_CORPUS)" $(GO) test -count=1 -timeout 900s -run NasaParityCorpus -v ./internal/engine/
 
 ## check: run every gate
-check: lint test wiki docs-style docs-lexiscope selfscan
+check: lint test wiki docs-style docs-lexiscope selfscan leaks
+
+## leaks: scan the work tree and the whole git history for secret leaks with whac
+leaks:
+	$(WHAC) scan .
+	$(WHAC) scan --git .
