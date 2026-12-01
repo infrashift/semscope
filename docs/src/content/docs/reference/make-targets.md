@@ -24,6 +24,7 @@ The `ZMakefile` declares each target as a task, with no `.PHONY` list:
 | `zmake ztree` | `zig build lib --release` in `ZTREE_DIR` (default `../ztree`). `build`, `test`, `lint`, `selfscan` and `parity` run it first. |
 | `zmake build` | `go build` → `bin/semscope`, with the version, the commit and the build date |
 | `zmake install` | `build`, then copy `bin/semscope` to `$(PREFIX)/bin`. The default `PREFIX` is `~/.local`. |
+| `zmake release VERSION=vX.Y.Z` | `scripts/release.sh`: static Linux binaries for amd64 and arm64 and `semscope-SHA256SUMS`, into `dist/`. See [Release](#release). |
 | `zmake test` | `go test -race ./...` |
 | `zmake lint` | `gofmt -l`, `nasa-lint.py`, `nasa-lint-go.py` and its fixture tests, `go vet` and `golangci-lint run` |
 | `zmake fmt` | `gofmt -w` on the Go sources |
@@ -57,3 +58,16 @@ Fix each failure and run the gates again until all pass.
 | `LEXISCOPE` | `lexiscope` | The [lexiscope](https://infrashift.github.io/lexiscope/) binary of `docs-lexiscope`. `lexis` is a short alias of lexiscope. |
 
 Set a variable on the command line, for example `zmake install PREFIX=/usr/local`.
+
+## Release
+
+`zmake release VERSION=vX.Y.Z` builds the binaries of a release. It does not make the tag or the GitHub release.
+
+1. Merge the release changes into `main`, and run `zmake check` on `main`.
+2. Run `zmake release VERSION=vX.Y.Z`. The work tree must have no changes.
+3. Read the output. It gives the ztree commit and the SHA-256 sums. On an x86-64 host, it runs `semscope --version` with the amd64 binary.
+4. Make the tag: `git tag -a vX.Y.Z -m "semscope vX.Y.Z"` and `git push origin vX.Y.Z`.
+5. Make the release: `gh release create vX.Y.Z --verify-tag --title "semscope vX.Y.Z" --notes-file <notes> dist/*`.
+
+The task needs Zig 0.17.1 and a ztree checkout. It builds the ztree commit `ZTREE_REF`, `HEAD` by default, from a copy in `.release/`. It does not change the ztree checkout or `go.mod`.
+The binaries are static musl binaries without symbols. Zig cross-compiles both. The task does not run the arm64 binary.
