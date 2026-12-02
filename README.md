@@ -98,5 +98,9 @@ Write `// semscope: allow(NASA-P10-07) <reason>` on the line of the finding or o
 - `zmake -f Makefile check` runs the same gates from the GNU Make file.
 - `zmake docs-dev` serves the documentation site in `docs/` with live reload. `zmake docs-dev-up` starts the server in the background, and `zmake docs-dev-down` stops it. `zmake docs-build` builds the site. These tasks need bun 1.3.9.
 - `zmake parity` compares semscope with the oracles on real code: zmake, the Zig standard library and six Go modules. `scripts/parity_corpora.py` finds them.
-- `zmake release VERSION=vX.Y.Z` builds the static Linux binaries of a release into `dist/`. The [make targets page](docs/src/content/docs/reference/make-targets.md) tells the release steps.
+- `zmake release VERSION=vX.Y.Z` builds the static Linux binaries, `LICENSE` and `THIRD-PARTY-NOTICES` of a release into `dist/`. The [make targets page](docs/src/content/docs/reference/make-targets.md) tells the release steps.
 - `PLAN.md` is the phase checklist. The OKF wiki in `.okfw/` records the design decisions and the specs.
+
+## License
+
+semscope uses the Apache License 2.0. `LICENSE` holds the text ([ADR-0020](.okfw/decisions/adr-0020-semscope-uses-the-apache-license-2-0--01a235791449.md)).

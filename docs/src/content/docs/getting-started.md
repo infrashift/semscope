@@ -13,7 +13,9 @@ The [v0.2.0 release](https://github.com/infrashift/semscope/releases/tag/v0.2.0)
 |---|---|
 | `semscope-linux-amd64` | Linux on x86-64 |
 | `semscope-linux-arm64` | Linux on ARM64 |
-| `semscope-SHA256SUMS` | The SHA-256 sums of the binaries |
+| `LICENSE` | The Apache License 2.0 |
+| `THIRD-PARTY-NOTICES` | The licenses and the copyright notices of the code in the binaries |
+| `semscope-SHA256SUMS` | The SHA-256 sums of the files above |
 
 The release has no test of the arm64 binary on an arm64 host. Build semscope from source for other platforms.
 
