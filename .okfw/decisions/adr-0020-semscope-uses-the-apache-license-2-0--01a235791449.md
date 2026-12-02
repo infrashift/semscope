@@ -19,7 +19,7 @@ description: "The repository gets the Apache License 2.0 in LICENSE, so a user k
 ## Context
 - The repository had no `LICENSE` file, so a user had no right to copy, change or distribute semscope.
 - Each release binary links `libztree.a`. ztree uses the Apache License 2.0. lexiscope, which keeps the same release script, uses it too.
-- The release script needs a `LICENSE` file.
+- The release script needs a `LICENSE` file ([ADR-0021](/decisions/adr-0021-the-release-task-writes-the-license-and-the-third-party-notices--01a2357940a4.md)).
 
 ## Decision
 - `LICENSE` holds the text of the Apache License 2.0, without changes. Its SHA-256 is `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`, the hash of `LICENSE-2.0.txt` from apache.org.

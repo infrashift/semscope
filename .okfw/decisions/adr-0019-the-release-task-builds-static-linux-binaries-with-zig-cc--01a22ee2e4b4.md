@@ -49,3 +49,4 @@ On the development host, `zig cc` warns about the libstdc++ of the host GCC, and
 
 ## Related
 - [ADR-0013](/decisions/adr-0013-semscope-uses-the-ztree-runtime--01a1f4bf5f46.md): semscope uses the ztree runtime.
+- [ADR-0021](/decisions/adr-0021-the-release-task-writes-the-license-and-the-third-party-notices--01a2357940a4.md) adds `LICENSE` and `THIRD-PARTY-NOTICES` to `dist/`.
