@@ -7,7 +7,7 @@ This page tells how to install a release of semscope, or how to build it from so
 
 ## Install a release
 
-The [v0.2.0 release](https://github.com/infrashift/semscope/releases/tag/v0.2.0) has static Linux binaries:
+The [v0.2.1 release](https://github.com/infrashift/semscope/releases/tag/v0.2.1) has static Linux binaries:
 
 | File | Platform |
 |---|---|
@@ -27,8 +27,8 @@ The release has no test of the arm64 binary on an arm64 host. Build semscope fro
 These commands install the amd64 binary into `~/.local/bin`:
 
 ```sh
-curl -LO https://github.com/infrashift/semscope/releases/download/v0.2.0/semscope-linux-amd64
-curl -LO https://github.com/infrashift/semscope/releases/download/v0.2.0/semscope-SHA256SUMS
+curl -LO https://github.com/infrashift/semscope/releases/download/v0.2.1/semscope-linux-amd64
+curl -LO https://github.com/infrashift/semscope/releases/download/v0.2.1/semscope-SHA256SUMS
 sha256sum -c --ignore-missing semscope-SHA256SUMS
 install -m 755 semscope-linux-amd64 ~/.local/bin/semscope
 semscope --version

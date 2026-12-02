@@ -25,7 +25,7 @@ description: The phases of the semscope implementation plan and their state.
 
 ## Releases
 
-The [releases page](https://github.com/infrashift/semscope/releases) has static Linux binaries for x86-64 and ARM64. The latest release is v0.2.0. For other platforms, build semscope from source. The [start page](../../getting-started/) tells how to install a release or build from source.
+The [releases page](https://github.com/infrashift/semscope/releases) has static Linux binaries for x86-64 and ARM64. The latest release is v0.2.1. It adds `LICENSE` (the Apache License 2.0) and `THIRD-PARTY-NOTICES` to the release files. For other platforms, build semscope from source. The [start page](../../getting-started/) tells how to install a release or build from source.
 
 ## Known limits
 
